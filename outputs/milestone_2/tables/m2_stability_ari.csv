@@ -1,0 +1,13 @@
+family,k,seed_ari_mean,seed_ari_std,subsample_ari_mean,subsample_ari_std
+KMeans,2,0.9907,0.0062,0.9646,0.0296
+KMeans,3,0.9893,0.0039,0.6228,0.2783
+KMeans,4,0.9444,0.0402,0.9449,0.0353
+KMeans,5,0.772,0.1405,0.7779,0.1749
+BisectingKMeans,2,0.9832,0.0106,0.964,0.0191
+BisectingKMeans,3,0.6903,0.2354,0.7764,0.229
+BisectingKMeans,4,0.98,0.0084,0.9471,0.0192
+BisectingKMeans,5,0.7742,0.1731,0.6722,0.1347
+GMM (diag),2,1.0,0.0,0.996,0.0011
+GMM (diag),3,0.6217,0.2002,0.7135,0.1629
+GMM (diag),4,0.5113,0.1956,0.3676,0.0698
+GMM (diag),5,0.4426,0.1621,0.4318,0.1751

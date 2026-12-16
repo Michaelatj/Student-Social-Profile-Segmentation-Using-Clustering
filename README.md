@@ -97,6 +97,27 @@ Baseline adalah K-Means pada representasi `log1p`-scaled dengan k=2. Profil tanp
 
 K-Means (log1p-scaled, k=2) menjadi kandidat terbaik sementara, bukan model final. Pembagian k=2 terutama memisahkan profil dengan minat sedikit dari profil dengan minat banyak (korelasi 0,63 dengan total minat). Analisis k=3 sampai 5 menunjukkan kelompok topik kecil (3% sampai 6% profil) yang belum diuji kestabilannya.
 
+## Hasil Milestone 2
+
+Milestone 2 (`notebooks/milestone_2/m2_model_exploration.ipynb`) mengevaluasi ulang seluruh model pada **13.762 profil aktif**, menambahkan dua algoritma kandidat baru (**Bisecting K-Means** dan **HDBSCAN**), melakukan *hyperparameter tuning* terbatas, serta mengukur kestabilan partisi menggunakan *Adjusted Rand Index* (5 seed & 5 subsampel 80%) dan bias keaktifan (`eta_sq_total_interests`):
+
+| Model | Konfigurasi | Klaster (Noise) | Min Clust | Silhouette | Davies-Bouldin | Calinski-Harabasz | Seed ARI | Subsample ARI | Eta² Minat |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **K-Means** | `k=2, n_init=20` | 2 (0%) | 15,94% | **0,2944** | 3,3849 | **847,88** | 0,9907 | 0,9646 | 0,3943 |
+| **K-Means** | `k=4, n_init=20` | 4 (0%) | 3,01% | 0,1884 | 3,3852 | 605,07 | 0,9444 | 0,9449 | 0,4608 |
+| **Bisecting K-Means** | `k=2, largest_cluster` | 2 (0%) | 16,28% | 0,2915 | 3,4021 | 847,86 | 0,9832 | 0,9640 | 0,3919 |
+| **Bisecting K-Means** | `k=3, largest_cluster` | 3 (0%) | 2,42% | 0,1957 | 2,8861 | 610,04 | 0,6903 | 0,7764 | 0,3963 |
+| **Gaussian Mixture** | `k=2, cov=diag` | 2 (0%) | 19,26% | 0,2337 | 4,1176 | 598,22 | **1,0000** | **0,9960** | **0,1688** |
+| **HDBSCAN** | `mcs=30, ms=5` | 46 (57,32%) | 0,51% | 0,1946* | 1,0811* | 222,17* | — | — | 0,3913 |
+| **DBSCAN** | `eps=2,5, ms=5` | 45 (51,16%) | 0,07% | 0,1361* | 1,4636* | 83,09* | — | — | 0,0368 |
+
+*\*Dihitung hanya pada profil inlier.*
+
+**Temuan kunci Milestone 2:**
+- `K-Means (k=2, n_init=20)` tetap unggul secara metrik geometris, namun masih bias pada volume aktivitas (`Eta² = 0,3943`).
+- Pada uji kestabilan ARI, **`K-Means k=4`** jauh lebih stabil (`Seed ARI = 0,9444`; `Subsample ARI = 0,9449`) dibanding `k=3` (`Subsample ARI = 0,6228`) dan `k=5` (`ARI ~0,77`), serta berhasil memisahkan segmen `kissed-sex-drugs-hair` (5,54%) dan `marching-band` (3,01%).
+- `HDBSCAN` menekan *noise* dibanding DBSCAN tetapi tetap menyisakan 57,32%–66,17% *noise*, membuktikan data 36D *sparse* tidak membentuk pulau kepadatan terpisah. Akar masalah ada pada representasi fitur, sehingga menjadi fokus **Milestone 3**.
+
 ## Artefak penting
 
 | Berkas | Isi |
@@ -109,6 +130,11 @@ K-Means (log1p-scaled, k=2) menjadi kandidat terbaik sementara, bukan model fina
 | `outputs/tables/clustered_student_profiles.csv` | Label klaster tiap profil |
 | `outputs/tables/preprocessing_summary.csv` | Ringkasan preprocessing |
 | `outputs/models/best_clustering_model.joblib` | Model K-Means sementara beserta metadata |
+| `outputs/milestone_2/tables/m2_model_comparison.csv` | Perbandingan final model Milestone 2 pada 13.762 profil aktif |
+| `outputs/milestone_2/tables/m2_stability_ari.csv` | Uji kestabilan ARI antar seed & antar subsampel 80% (`k=2..5`) |
+| `outputs/milestone_2/tables/m2_tuning_results.csv` | Seluruh hasil tuning 57 konfigurasi lintas 6 algoritma |
+| `outputs/milestone_2/models/m2_best_model.joblib` | Model benchmark resmi Milestone 2 (`KMeans k=2, n_init=20`) |
+| `reports/Milestone_2_Report.md` | Laporan lengkap Milestone 2 (Markdown; konversi ke DOCX via `reports/build_m2_docx.py`) |
 
 ## Catatan dan batasan
 

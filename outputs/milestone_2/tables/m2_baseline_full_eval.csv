@@ -1,0 +1,3 @@
+model,scope,n_clusters,n_evaluated,noise_pct,min_cluster_pct,silhouette,davies_bouldin,calinski_harabasz,eta_sq_total_interests
+"Baseline M1: KMeans (k=2, n_init=10)","Full (13,762)",2,13762,0.0,16.27,0.2916,3.4015,847.87,0.3921
+"M1 Candidate: GMM (diag, k=2)","Full (13,762)",2,13762,0.0,18.16,0.2305,3.9742,610.32,0.1551
