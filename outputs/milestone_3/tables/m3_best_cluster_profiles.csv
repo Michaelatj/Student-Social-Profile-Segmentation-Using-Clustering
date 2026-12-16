@@ -1,0 +1,7 @@
+cluster_id,n_profiles,pct_active,median_total_interests,median_friends,mean_age_imputed,female_pct,male_pct,unknown_gender_pct,gradyear_mode,top_2_domains_zscore,top_4_features_zscore
+1,1706,12.4,6.0,19.0,17.23,83.6,8.6,7.7,2007,"dom_appearance (1.21), dom_risk (-0.14)","cute (0.76), hair (0.72), sexy (0.70), sex (0.67)"
+2,1693,12.3,6.0,18.0,17.34,74.7,18.1,7.3,2007,"dom_risk (1.72), dom_appearance (0.12)","die (1.27), death (1.04), drunk (0.97), drugs (0.81)"
+3,2675,19.44,6.0,23.0,17.27,75.1,17.1,7.7,2008,"dom_religion (1.36), dom_sports (-0.12)","god (1.06), church (0.95), jesus (0.77), bible (0.37)"
+4,1520,11.04,5.0,21.0,17.17,60.7,32.6,6.7,2009,"dom_sports (1.19), dom_risk (-0.38)","basketball (0.73), football (0.62), sports (0.59), baseball (0.55)"
+5,3755,27.29,5.0,20.0,17.28,72.7,20.1,7.2,2006,"dom_music (0.85), dom_sports (-0.22)","music (0.58), band (0.54), dance (0.43), rock (0.39)"
+6,2413,17.53,6.0,24.0,17.11,85.2,6.7,8.1,2009,"dom_shopping (1.33), dom_sports (-0.02)","shopping (0.97), mall (0.84), hollister (0.72), abercrombie (0.63)"

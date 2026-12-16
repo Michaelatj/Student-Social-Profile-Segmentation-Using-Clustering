@@ -37,8 +37,10 @@ File yang dipakai: `data/Clustering_Marketing.csv`. Di Kaggle, file ini bernama 
 │   ├── eda_data_understanding.ipynb         # M1: EDA dan pemahaman data
 │   ├── data_preparation.ipynb               # M1: preprocessing dan feature engineering
 │   ├── model_development.ipynb              # M1: baseline, kandidat model, evaluasi, profil klaster
-│   └── milestone_2/
-│       └── m2_model_exploration.ipynb       # M2: model tambahan, tuning, uji kestabilan ARI
+│   ├── milestone_2/
+│   │   └── m2_model_exploration.ipynb       # M2: model tambahan, tuning, uji kestabilan ARI
+│   └── milestone_3/
+│       └── m3_feature_engineering_selection.ipynb  # M3: analisis fitur, Row-L2, domain, seleksi
 ├── outputs/
 │   ├── EDA/                                 # M1: tabel EDA (CSV)
 │   │   └── figures/                         # M1: gambar EDA
@@ -46,11 +48,16 @@ File yang dipakai: `data/Clustering_Marketing.csv`. Di Kaggle, file ini bernama 
 │   ├── figures/                             # M1: gambar preprocessing dan modeling
 │   ├── tables/                              # M1: tabel hasil eksperimen (CSV)
 │   ├── models/                              # M1: model tersimpan (.joblib)
-│   └── milestone_2/                         # M2: seluruh artefak eksperimen Milestone 2
-│       ├── tables/                          # M2: tabel tuning, perbandingan, ARI, profil k=2..5
-│       ├── figures/                         # M2: grafik BIC/AIC, HDBSCAN, ARI, perbandingan, heatmap
-│       └── models/                          # M2: model terbaik sementara M2 (.joblib)
-├── reports/                                 # laporan UTS & Milestone (.pdf)
+│   ├── milestone_2/                         # M2: seluruh artefak eksperimen Milestone 2
+│   │   ├── tables/                          # M2: tabel tuning, perbandingan, ARI, profil k=2..5
+│   │   ├── figures/                         # M2: grafik BIC/AIC, HDBSCAN, ARI, perbandingan, heatmap
+│   │   └── models/                          # M2: model terbaik sementara M2 (.joblib)
+│   └── milestone_3/                         # M3: seluruh artefak eksperimen Milestone 3
+│       ├── tables/                          # M3: diagnostik fitur, seleksi, perbandingan, profil, importance
+│       ├── figures/                         # M3: Variance Trap, engineering, perbandingan, heatmap, importance
+│       ├── features/                        # M3: matriks fitur siap pakai untuk Milestone 4
+│       └── models/                          # M3: model benchmark Milestone 3 (.joblib)
+├── reports/                                 # laporan UTS & Milestone (.md/.pdf)
 ├── requirements.txt
 ├── requirements-lock.txt
 └── README.md
@@ -76,8 +83,9 @@ File yang dipakai: `data/Clustering_Marketing.csv`. Di Kaggle, file ini bernama 
    2. `data_preparation.ipynb` (Milestone 1)
    3. `model_development.ipynb` (Milestone 1)
    4. `milestone_2/m2_model_exploration.ipynb` (Milestone 2)
+   5. `milestone_3/m3_feature_engineering_selection.ipynb` (Milestone 3)
 
-   Urutan ini wajib karena `model_development` dan `milestone_2/m2_model_exploration` membaca hasil `data_preparation` dari `outputs/preprocessing/`.
+   Urutan ini wajib karena `model_development`, `milestone_2/m2_model_exploration`, dan `milestone_3/m3_feature_engineering_selection` membaca hasil `data_preparation` dari `outputs/preprocessing/`.
 
 Semua keluaran tersimpan di folder `outputs/`. Notebook mencari folder proyek dan dataset secara otomatis, jadi bisa dijalankan dari folder `notebooks/`, dari folder induknya, atau di Colab dan Kaggle (taruh dataset di folder kerja atau tambahkan sebagai Input di Kaggle).
 
@@ -118,6 +126,25 @@ Milestone 2 (`notebooks/milestone_2/m2_model_exploration.ipynb`) mengevaluasi ul
 - Pada uji kestabilan ARI, **`K-Means k=4`** jauh lebih stabil (`Seed ARI = 0,9444`; `Subsample ARI = 0,9449`) dibanding `k=3` (`Subsample ARI = 0,6228`) dan `k=5` (`ARI ~0,77`), serta berhasil memisahkan segmen `kissed-sex-drugs-hair` (5,54%) dan `marching-band` (3,01%).
 - `HDBSCAN` menekan *noise* dibanding DBSCAN tetapi tetap menyisakan 57,32%–66,17% *noise*, membuktikan data 36D *sparse* tidak membentuk pulau kepadatan terpisah. Akar masalah ada pada representasi fitur, sehingga menjadi fokus **Milestone 3**.
 
+## Hasil Milestone 3
+
+Milestone 3 (`notebooks/milestone_3/m3_feature_engineering_selection.ipynb`) mengunci model terbaik M2 (`K-Means, n_init=20`) pada `k = 2..6` untuk membandingkan enam konfigurasi fitur di seluruh **13.762 profil aktif**:
+
+| Eksperimen | Dimensi | `k` | Min / Max Clust | Silhouette | Davies-Bouldin | Calinski-Harabasz | Seed ARI | Subsample ARI | Eta² Minat |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Exp A` (Benchmark M2) | 36 | 2 | 15,94% / 84,06% | 0,2944 | 3,3849 | 847,88 | 0,9907 | 0,9646 | 0,3943 |
+| `Exp A` (Topik Stabil M2) | 36 | 4 | 3,01% / 67,48% | 0,1884 | 3,3852 | 605,07 | 0,9444 | 0,9449 | 0,4608 |
+| `Exp B1` (`log1p + Row-L2`) | 36 | 4 | 16,70% / 41,08% | 0,0757 | 3,0537 | 823,44 | 0,9978 | 0,9841 | **0,0109** |
+| **`Exp B2` (`6 Domain + Row-L2`) ★** | **6** | **6** | **11,04% / 27,29%** | **0,3279** | **1,0533** | **4.680,13** | **0,9992** | **0,9948** | **0,0079** |
+| `Exp C1` (`Var >= 0,05`) | 31 | 4 | 5,22% / 63,53% | 0,1413 | 3,5346 | 618,52 | 0,9445 | 0,8661 | 0,4595 |
+| `Exp C2` (`Prev >= 2% & Corr >= 0,15`) | 28 | 2 | 13,26% / 86,74% | **0,3368** | 2,8974 | 1.059,10 | 1,0000 | 0,9671 | 0,3611 |
+| `Exp D` (`C2 + Row-L2`) | 28 | 4 | 16,80% / 40,26% | 0,0972 | 2,7504 | 1.016,25 | 0,9962 | 0,9839 | **0,0113** |
+
+**Temuan kunci & handoff ke Milestone 4:**
+- **`Exp B2 (6 Domain Semantik + Row-L2, k=6)`** terpilih sebagai benchmark Milestone 3 (`composite_score = 0,9420`), memangkas bias aktivitas $\eta^2$ sebesar **98%** (`0,3943 → 0,0079`), memecah penumpukan mayoritas (`84,06% → 27,29%`), serta memisahkan enam segmen gaya hidup yang seimbang dan tervalidasi secara independen oleh atribut demografis: **Penampilan & Romantis** (12,40%), **Morbid & Berisiko** (12,30%), **Religi** (19,44%), **Olahraga** (11,04%, 32,6% laki-laki), **Musik & Band** (27,29%), dan **Belanja & Merek** (17,53%, 85,2% perempuan, median 24 teman).
+- **Pembuktian *Variance Trap*:** Seleksi variansi polos (`Exp C1`) merusak performa karena membuang penanda niche (`marching`, `abercrombie`, `hollister`, `drugs`), sedangkan seleksi keterhubungan (`Exp C2`, 28D) konsisten mengungguli `Exp A` dan `Exp C1` di seluruh `k = 2..6`.
+- **Handoff Milestone 4:** Matriks pemenang (`outputs/milestone_3/features/X_m3_best_features.csv`) beserta varian resolusi kata kunci (`X_m3_exp_B1_l2_36d.csv` dan `X_m3_exp_D_selected_l2.csv`) siap dipakai langsung untuk eksplorasi TF-IDF, SVD/UMAP, maupun *Spherical/Spectral Clustering*.
+
 ## Artefak penting
 
 | Berkas | Isi |
@@ -135,6 +162,14 @@ Milestone 2 (`notebooks/milestone_2/m2_model_exploration.ipynb`) mengevaluasi ul
 | `outputs/milestone_2/tables/m2_tuning_results.csv` | Seluruh hasil tuning 57 konfigurasi lintas 6 algoritma |
 | `outputs/milestone_2/models/m2_best_model.joblib` | Model benchmark resmi Milestone 2 (`KMeans k=2, n_init=20`) |
 | `reports/Milestone_2_Report.md` | Laporan lengkap Milestone 2 (Markdown; konversi ke DOCX via `reports/build_m2_docx.py`) |
+| `outputs/milestone_3/tables/m3_feature_diagnostics.csv` | Diagnostik lengkap 36 fitur (sparsity, variansi, korelasi, PCA loadings, bias aktivitas) |
+| `outputs/milestone_3/tables/m3_feature_selection_summary.csv` | Ringkasan fitur dipertahankan vs dibuang pada `Exp C1` dan `Exp C2` |
+| `outputs/milestone_3/tables/m3_experiment_comparison.csv` | Perbandingan lengkap 6 kondisi fitur pada `k=2..6` (`30` konfigurasi) |
+| `outputs/milestone_3/tables/m3_best_cluster_profiles.csv` | Profil minat dan demografis enam segmen pemenang `Exp B2 (k=6)` |
+| `outputs/milestone_3/features/X_m3_best_features.csv` | Matriks fitur pemenang M3 (`13.762 × 6`) siap pakai untuk Milestone 4 |
+| `outputs/milestone_3/features/m3_feature_metadata.json` | Metadata konfigurasi pemenang, fitur terbuang, dan metrik M3 |
+| `outputs/milestone_3/models/m3_best_model.joblib` | Model benchmark Milestone 3 (`KMeans k=6, n_init=20` pada `Exp B2`) |
+| `reports/Milestone_3_Report.md` | Laporan lengkap Milestone 3 (12 bagian sesuai rubrik + lampiran) |
 
 ## Catatan dan batasan
 

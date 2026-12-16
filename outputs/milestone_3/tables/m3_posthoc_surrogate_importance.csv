@@ -1,0 +1,7 @@
+feature,rf_perm_importance_mean,rf_perm_importance_std
+dom_religion,0.23269,0.00435
+dom_music,0.21845,0.0033
+dom_shopping,0.19833,0.00712
+dom_risk,0.1551,0.00271
+dom_appearance,0.1397,0.00356
+dom_sports,0.12292,0.00415
