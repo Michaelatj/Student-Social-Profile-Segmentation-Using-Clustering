@@ -34,18 +34,25 @@ File yang dipakai: `data/Clustering_Marketing.csv`. Di Kaggle, file ini bernama 
 ├── data/
 │   └── Clustering_Marketing.csv
 ├── notebooks/
-│   ├── eda_data_understanding.ipynb   # EDA dan pemahaman data
-│   ├── data_preparation.ipynb         # preprocessing dan feature engineering
-│   └── model_development.ipynb        # baseline, kandidat model, evaluasi, profil klaster
+│   ├── eda_data_understanding.ipynb         # M1: EDA dan pemahaman data
+│   ├── data_preparation.ipynb               # M1: preprocessing dan feature engineering
+│   ├── model_development.ipynb              # M1: baseline, kandidat model, evaluasi, profil klaster
+│   └── milestone_2/
+│       └── m2_model_exploration.ipynb       # M2: model tambahan, tuning, uji kestabilan ARI
 ├── outputs/
-│   ├── EDA/                           # tabel EDA (CSV)
-│   │   └── figures/                   # gambar EDA
-│   ├── preprocessing/                 # data hasil preprocessing dan scaler
-│   ├── figures/                       # gambar preprocessing dan modeling
-│   ├── tables/                        # tabel hasil eksperimen (CSV)
-│   └── models/                        # model tersimpan (.joblib)
-├── reports/                           # laporan UTS (PDF)
+│   ├── EDA/                                 # M1: tabel EDA (CSV)
+│   │   └── figures/                         # M1: gambar EDA
+│   ├── preprocessing/                       # M1: data hasil preprocessing dan scaler
+│   ├── figures/                             # M1: gambar preprocessing dan modeling
+│   ├── tables/                              # M1: tabel hasil eksperimen (CSV)
+│   ├── models/                              # M1: model tersimpan (.joblib)
+│   └── milestone_2/                         # M2: seluruh artefak eksperimen Milestone 2
+│       ├── tables/                          # M2: tabel tuning, perbandingan, ARI, profil k=2..5
+│       ├── figures/                         # M2: grafik BIC/AIC, HDBSCAN, ARI, perbandingan, heatmap
+│       └── models/                          # M2: model terbaik sementara M2 (.joblib)
+├── reports/                                 # laporan UTS & Milestone (.pdf)
 ├── requirements.txt
+├── requirements-lock.txt
 └── README.md
 ```
 
@@ -65,11 +72,12 @@ File yang dipakai: `data/Clustering_Marketing.csv`. Di Kaggle, file ini bernama 
 
 2. Letakkan dataset di `data/Clustering_Marketing.csv`.
 3. Buka notebook dari folder `notebooks/` (pilih kernel dari `.venv`), lalu jalankan **Restart Kernel and Run All** secara berurutan:
-   1. `eda_data_understanding.ipynb`
-   2. `data_preparation.ipynb`
-   3. `model_development.ipynb`
+   1. `eda_data_understanding.ipynb` (Milestone 1)
+   2. `data_preparation.ipynb` (Milestone 1)
+   3. `model_development.ipynb` (Milestone 1)
+   4. `milestone_2/m2_model_exploration.ipynb` (Milestone 2)
 
-   Urutan ini wajib karena `model_development` membaca hasil `data_preparation` dari `outputs/preprocessing/`.
+   Urutan ini wajib karena `model_development` dan `milestone_2/m2_model_exploration` membaca hasil `data_preparation` dari `outputs/preprocessing/`.
 
 Semua keluaran tersimpan di folder `outputs/`. Notebook mencari folder proyek dan dataset secara otomatis, jadi bisa dijalankan dari folder `notebooks/`, dari folder induknya, atau di Colab dan Kaggle (taruh dataset di folder kerja atau tambahkan sebagai Input di Kaggle).
 
