@@ -1,0 +1,6 @@
+model,predicts_new,smallest_cluster_share,eligible
+Agglomerative (ward),False,0.0212,False
+Birch (3),True,0.0228,False
+Gaussian Mixture (tied),True,0.0436,False
+K-Means (10),True,0.1448,True
+Bisecting K-Means (biggest_inertia),True,0.1616,True

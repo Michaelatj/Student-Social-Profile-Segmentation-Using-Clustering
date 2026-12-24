@@ -1,0 +1,4 @@
+,n,mean_silhouette,median_silhouette,share_negative,share_below_010,mean_dist_own
+1,11523,0.377,0.3835,0.0,0.0006,4.6108
+2,2239,-0.1478,-0.1572,0.9638,1.0,8.7109
+semua,13762,0.2916,0.3585,0.1568,0.1632,5.2779

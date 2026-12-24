@@ -1,0 +1,5 @@
+representasi,sil_ruang_B2,klaster_terkecil_pct,klaster_terbesar_pct,stabilitas_ARI,eta2_total_minat,ARI_vs_A
+A: rata-rata log1p + L2,0.328,11.045,27.285,1.0,0.008,1.0
+tanpa L2 (standardisasi),-0.053,5.464,47.907,0.996,0.458,0.126
+jumlah log1p + L2,0.246,7.266,23.943,0.999,0.028,0.481
+maksimum log1p + L2,0.153,13.356,21.53,0.855,0.015,0.339

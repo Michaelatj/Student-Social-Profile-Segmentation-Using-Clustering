@@ -1,0 +1,7 @@
+segmen,ukuran,%,median total minat,% perempuan (gender diketahui),median teman,umur rata-rata,kata dengan lift tertinggi
+S0 shopping,2419,17.57738700770237,6.0,92.71255060728745,24.0,17.105267465894997,"hollister (4.1x), abercrombie (4.1x), mall (3.0x), shopping (2.8x)"
+S1 religion,2684,19.502979218136897,6.0,81.45454545454545,23.0,17.26602086438152,"bible (4.1x), jesus (3.9x), church (3.6x), god (3.2x)"
+S2 music,3739,27.169016131376257,5.0,78.35734870317003,20.0,17.28601337255951,"marching (3.3x), band (2.6x), dance (2.0x), rock (2.0x)"
+S3 sports,1515,11.008574335125708,5.0,65.06364922206507,21.0,17.177139273927395,"baseball (3.5x), softball (3.0x), volleyball (3.0x), basketball (2.8x)"
+S4 risk,1687,12.258392675483215,6.0,80.43478260869566,18.0,17.342604623592173,"drugs (5.1x), drunk (4.9x), die (4.6x), death (4.5x)"
+S5 appearance,1718,12.483650632175555,6.0,90.59936908517349,19.0,17.226967986030267,"kissed (3.4x), sexy (3.3x), sex (3.2x), blonde (2.7x)"

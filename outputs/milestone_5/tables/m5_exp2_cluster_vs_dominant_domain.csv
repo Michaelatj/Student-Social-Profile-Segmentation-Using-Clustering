@@ -1,0 +1,7 @@
+klaster,dom_appearance,dom_music,dom_religion,dom_risk,dom_shopping,dom_sports
+S0 (appearance),0.909,0.076,0.0,0.0,0.0,0.015
+S1 (risk),0.076,0.139,0.101,0.643,0.013,0.029
+S2 (religion),0.03,0.077,0.857,0.0,0.012,0.024
+S3 (sports),0.0,0.008,0.0,0.0,0.0,0.992
+S4 (music),0.0,1.0,0.0,0.0,0.0,0.0
+S5 (shopping),0.009,0.186,0.0,0.0,0.748,0.057

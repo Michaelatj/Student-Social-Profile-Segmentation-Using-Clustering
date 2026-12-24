@@ -1,0 +1,7 @@
+model,k,silhouette,davies_bouldin,calinski_harabasz,smallest_cluster_share
+K-Means (n_init=10),2,0.2916,3.4015,847.8663,0.1627
+K-Means (n_init=50),3,0.1857,3.926,663.675,0.0556
+Bisecting K-Means,2,0.2915,3.4021,847.8637,0.1628
+Birch (threshold=3),2,0.2341,3.3321,492.6338,0.0923
+Gaussian Mixture (tied),2,0.2793,2.3012,505.2424,0.0448
+Gaussian Mixture (diag),2,0.2347,4.1488,606.5579,0.2001

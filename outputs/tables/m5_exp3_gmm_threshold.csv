@@ -1,0 +1,6 @@
+threshold,share_assigned,n_unassigned,ARI_vs_kmeans_pada_yang_ditetapkan
+0.5,1.0,0,0.4245
+0.6,0.9991,12,0.4254
+0.8,0.9979,29,0.427
+0.9,0.9963,51,0.4277
+0.95,0.9945,76,0.4311

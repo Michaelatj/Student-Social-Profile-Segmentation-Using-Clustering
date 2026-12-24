@@ -1,0 +1,9 @@
+,skew,korelasi_dengan_total_minat
+grp_olahraga,0.665,0.54
+grp_penampilan_romantis,0.875,0.612
+grp_musik,0.521,0.565
+grp_belanja_merek,0.945,0.49
+grp_religi,1.376,0.432
+grp_morbid_berisiko,1.802,0.382
+total_minat,0.177,1.0
+n_topik,1.469,0.876

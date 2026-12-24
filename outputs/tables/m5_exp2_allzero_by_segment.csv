@@ -1,0 +1,12 @@
+segmen,nilai,n,share_all_zero
+gradyear,2006,3761,0.1002
+gradyear,2007,3737,0.0912
+gradyear,2008,3789,0.0691
+gradyear,2009,3713,0.0695
+gender_clean,F,11057,0.0585
+gender_clean,M,2606,0.1094
+gender_clean,Unknown,1337,0.2289
+friends_group,0 teman,2706,0.1689
+friends_group,1-19,4785,0.0878
+friends_group,20-49,4389,0.0513
+friends_group,50+,3120,0.0436

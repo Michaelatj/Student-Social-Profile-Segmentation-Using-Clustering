@@ -1,0 +1,17 @@
+gangguan,ARI vs model akhir
+seed=1,0.9994181239197683
+seed=7,0.9994181239197683
+seed=21,1.0
+seed=99,1.0
+seed=123,0.9994181239197683
+seed=2024,1.0
+latih 50% data pengembangan,0.9859754716961728
+latih 25% data pengembangan,0.9835620740108246
+noise: 90% kemunculan dipertahankan (hanya profil yang masih punya minat),0.821092383606501
+noise: 80% kemunculan dipertahankan (hanya profil yang masih punya minat),0.6776270733369516
+domain sports dihapus dari input (profil sisa minat > 0),0.8811018569084227
+domain appearance dihapus dari input (profil sisa minat > 0),0.8269163338844217
+domain music dihapus dari input (profil sisa minat > 0),0.5854960003040595
+domain shopping dihapus dari input (profil sisa minat > 0),0.7528304774838118
+domain religion dihapus dari input (profil sisa minat > 0),0.7248356287893287
+domain risk dihapus dari input (profil sisa minat > 0),0.8328078267469103
