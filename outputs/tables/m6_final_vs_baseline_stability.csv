@@ -1,3 +1,0 @@
-model,ARI_rata2,ARI_min
-NMF k=3 (final),0.952,0.921
-K-Means A k=2 (baseline),0.961,0.93

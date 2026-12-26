@@ -1,3 +1,0 @@
-family,param,k,clusters,noise_share,silhouette,davies_bouldin,calinski_harabasz,smallest_cluster_share,predicts_new,meets_min_size,model,eligible,silhouette_rank,davies_bouldin_rank,calinski_harabasz_rank,mean_rank
-K-Means,10,2,2,0.0,0.3025,3.2524,157.2216,0.1448,True,True,K-Means (10),True,1.0,1.0,2.0,1.3333
-Bisecting K-Means,biggest_inertia,2,2,0.0,0.2916,3.3576,157.2563,0.1616,True,True,Bisecting K-Means (biggest_inertia),True,2.0,2.0,1.0,1.6667

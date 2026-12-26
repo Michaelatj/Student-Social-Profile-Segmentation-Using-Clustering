@@ -1,4 +1,0 @@
-cluster,fit_group,n,median_total_interest,median_n_topics,median_max_single_count,median_friends,mean_dist_own
-1,Sesuai (sil>=0),11523,5.0,3.0,2.0,20.0,4.611
-2,Sesuai (sil>=0),81,46.0,18.0,7.0,28.0,14.16
-2,Tidak sesuai (sil<0),2158,16.0,9.0,4.0,27.0,8.506

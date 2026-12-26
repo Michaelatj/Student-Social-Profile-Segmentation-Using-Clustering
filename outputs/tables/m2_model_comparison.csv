@@ -1,6 +1,0 @@
-asal,model,clusters,silhouette,davies_bouldin,calinski_harabasz,smallest_cluster_share,predicts_new
-M1 (di-tuning),Agglomerative (ward),2,0.4493,1.9042,99.9252,0.0212,False
-Baru di M2,Birch (3),2,0.4457,1.936,103.4526,0.0228,True
-M1 (di-tuning),Gaussian Mixture (tied),2,0.3126,2.3215,98.8202,0.0436,True
-Baseline M1,K-Means (10),2,0.3025,3.2524,157.2216,0.1448,True
-Baru di M2,Bisecting K-Means (biggest_inertia),2,0.2916,3.3576,157.2563,0.1616,True

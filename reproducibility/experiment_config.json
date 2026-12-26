@@ -1,0 +1,8 @@
+{
+  "random_state": 42,
+  "split": {"test_size": 0.2, "validasi": "3-fold pada 80% data pengembangan"},
+  "representasi_terpilih": "Exp B2",
+  "kandidat_tuning": {"K-Means": "grid 36", "NMF": "random 24 dari 144", "GMM": "grid 36"},
+  "aturan_pemilihan": "k 3-8, klaster terkecil >=5%, stabilitas >=0.90; skor gabungan 0.35 stabilitas + 0.30 (1-eta2) + 0.20 keseimbangan + 0.15 silhouette_norm",
+  "model_akhir": "K-Means k=6, n_init=20, init=k-means++"
+}

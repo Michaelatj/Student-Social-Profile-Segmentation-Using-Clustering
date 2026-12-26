@@ -1,5 +1,0 @@
-family,metode,jumlah_trial
-KM_A,Grid Search,20
-KM_N,Grid Search,10
-NMF,Random Search,24
-GMM,Random Search,20

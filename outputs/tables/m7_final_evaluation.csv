@@ -1,3 +1,0 @@
-model,silhouette_sendiri,davies_bouldin,sil_ruang_A,sil_ruang_N,klaster_terkecil,eta2_total_minat
-NMF k=3 (final),0.2882,1.2619,0.0209,0.0669,0.2426,0.0097
-K-Means A k=2 (baseline),0.2888,3.3638,0.2888,-0.0103,0.1664,0.3867

@@ -1,8 +1,0 @@
-uji,ARI_rata2,ARI_min,ulangan
-subsampel latih 50%,0.924,0.859,8
-subsampel latih 75%,0.959,0.935,8
-subsampel latih 90%,0.971,0.949,8
-hitungan dipertahankan 90% (binomial thinning),0.845,0.839,8
-hitungan dipertahankan 80% (binomial thinning),0.712,0.699,8
-"init random, 10 seed (data penuh)",0.729,0.356,10
-k=4 vs k=3 (data penuh),0.621,,1

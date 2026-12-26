@@ -1,6 +1,0 @@
-atribut,ukuran,nilai
-gender (F/M/tak diketahui),Cramér's V,0.0481
-gradyear,Cramér's V,0.0309
-age,eta²,0.0024
-NumberOffriends (log1p),eta²,0.0005
-total minat (log1p),eta²,0.006
