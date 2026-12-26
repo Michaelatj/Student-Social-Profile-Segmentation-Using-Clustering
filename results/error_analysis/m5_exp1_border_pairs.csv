@@ -1,0 +1,7 @@
+klaster,S0 (appearance),S1 (risk),S2 (religion),S3 (sports),S4 (music),S5 (shopping)
+S0 (appearance),0,50,25,16,47,46
+S1 (risk),42,0,79,18,71,24
+S2 (religion),62,15,0,45,79,48
+S3 (sports),18,23,37,0,97,35
+S4 (music),46,59,87,36,0,46
+S5 (shopping),60,39,22,54,51,0

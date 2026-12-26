@@ -1,0 +1,4 @@
+Model,Best Params,Best CV Score (skor gabungan),STD (Silhouette B2 antar fold)
+K-Means (B2),"k=3, n_init=5.0, init=random",0.877,0.0023
+NMF topik dominan,"k=6, init=random, alpha_W=0.001, l1_ratio=0.5",0.8303,0.0044
+GMM diagonal (B2),"k=6, covariance_type=diag, reg_covar=0.01",0.8094,0.0029

@@ -1,0 +1,8 @@
+family,config,scope,n_clusters,noise_pct,min_cluster_pct,silhouette,davies_bouldin,calinski_harabasz,seed_ari_mean,subsample_ari_mean,eta_sq_total_interests
+KMeans,"k=2, n_init=20","Full (13,762)",2,0.0,15.94,0.2944,3.3849,847.88,0.9907,0.9646,0.3943
+KMeans,"k=3, n_init=20","Full (13,762)",3,0.0,5.59,0.1861,3.9253,663.66,0.9893,0.6228,0.4716
+BisectingKMeans,"k=2, strategy=largest_cluster","Full (13,762)",2,0.0,16.28,0.2915,3.4021,847.86,0.9832,0.964,0.3919
+BisectingKMeans,"k=3, strategy=largest_cluster","Full (13,762)",3,0.0,2.42,0.1957,2.8861,610.04,0.6903,0.7764,0.3963
+GaussianMixture,"k=2, cov=diag","Full (13,762)",2,0.0,19.26,0.2337,4.1176,598.22,1.0,0.996,0.1688
+HDBSCAN,"min_cluster_size=30, min_samples=5","Full (13,762)",46,57.32,0.51,0.1946,1.0811,222.17,,,0.3913
+DBSCAN,"eps=2.5, min_samples=5","Full (13,762)",45,51.16,0.07,0.1361,1.4636,83.09,,,0.0368

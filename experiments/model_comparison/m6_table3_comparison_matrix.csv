@@ -1,0 +1,5 @@
+MODEL,METRIK UTAMA,STABILITAS,KOMPLEKSITAS,KEPUTUSAN
+"K-Means B2, k=3 (skor gabungan tertinggi)",Sil B2 0.253 | Sil 36D 0.054 | skor gabungan 0.877,ARI 0.968,"Sangat rendah: 1 pipeline, 6 fitur",Tidak dipilih: hanya 3 segmen
+"K-Means B2, k=6 (n_init=20)",Sil B2 0.328 | Sil 36D 0.056 | skor gabungan 0.863,ARI 0.982,"Sangat rendah: 1 pipeline, 6 fitur",DIPILIH
+"NMF topik dominan, k=6",Sil B2 0.062 | Sil 36D 0.081 | skor gabungan 0.830,ARI 0.913,"Sedang: faktorisasi 36 fitur, regularisasi",Cadangan; tidak dipilih
+"GMM diagonal B2, k=6",Sil B2 0.308 | Sil 36D 0.051 | skor gabungan 0.809,ARI 0.929,Sedang: parameter probabilistik per klaster,Tidak dipilih

@@ -1,0 +1,12 @@
+{
+  "model": "K-Means",
+  "ruang_fitur": "Exp B2: rata-rata log1p per 6 domain semantik + normalisasi L2 per baris",
+  "params": {
+    "n_clusters": 6,
+    "n_init": 20,
+    "init": "k-means++",
+    "random_state": 42
+  },
+  "dilatih_pada": "80% data aktif (data pengembangan)",
+  "data_uji": "20%, indeks di m6_test_index.npy, belum dipakai"
+}

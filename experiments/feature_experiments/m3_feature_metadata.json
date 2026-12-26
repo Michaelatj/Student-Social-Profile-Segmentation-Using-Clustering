@@ -1,0 +1,58 @@
+{
+  "winning_exp_code": "Exp B2",
+  "winning_exp_label": "Exp B2: Engineered (6 Domains + Row-L2, 6D)",
+  "best_k": 6,
+  "n_samples": 13762,
+  "n_features": 6,
+  "feature_names": [
+    "dom_sports",
+    "dom_appearance",
+    "dom_music",
+    "dom_shopping",
+    "dom_religion",
+    "dom_risk"
+  ],
+  "c1_dropped_features": [
+    "marching",
+    "bible",
+    "hollister",
+    "abercrombie",
+    "drugs"
+  ],
+  "c2_dropped_features": [
+    "soccer",
+    "softball",
+    "swimming",
+    "cheerleading",
+    "tennis",
+    "sexy",
+    "hot",
+    "bible"
+  ],
+  "zero_rows_after_selection": {
+    "exp_C1": 31,
+    "exp_C2": 275,
+    "exp_D": 275
+  },
+  "selection_weights": {
+    "stability_ari": 0.35,
+    "anti_activity_bias_eta2": 0.3,
+    "cluster_balance": 0.2,
+    "silhouette_norm": 0.15
+  },
+  "winning_metrics": {
+    "silhouette": 0.3279,
+    "davies_bouldin": 1.0533,
+    "calinski_harabasz": 4680.13,
+    "min_cluster_pct": 11.04,
+    "max_cluster_pct": 27.29,
+    "seed_ari_mean": 0.9992,
+    "subsample_ari_mean": 0.9948,
+    "eta_sq_total_interests": 0.0079,
+    "composite_score": 0.942
+  },
+  "surrogate_rf_holdout": {
+    "accuracy": 0.9895,
+    "macro_f1": 0.9889
+  }
+}

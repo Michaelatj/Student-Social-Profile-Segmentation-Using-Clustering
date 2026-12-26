@@ -1,0 +1,8 @@
+uji,ARI_rata2,ARI_min,ulangan
+10 seed (data penuh),0.998,0.997,45
+subsampel latih 50%,0.984,0.981,6
+subsampel latih 80%,0.994,0.989,6
+subsampel latih 90%,0.995,0.992,6
+hitungan dipertahankan 90% (binomial),0.823,0.819,6
+hitungan dipertahankan 80% (binomial),0.692,0.686,6
+tanpa baris duplikat (2926 baris dibuang),0.947,,1

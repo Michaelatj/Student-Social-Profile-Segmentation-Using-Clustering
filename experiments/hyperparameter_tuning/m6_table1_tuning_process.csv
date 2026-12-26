@@ -1,0 +1,4 @@
+model,metode,ruang,dievaluasi,hyperparameter,lolos_syarat,validasi,metrik_seleksi
+K-Means (B2),Grid Search,36,36,"k, n_init, init",13,3-fold pada 80% data; data uji 20% disisihkan,"skor gabungan (stabilitas, eta2, keseimbangan, silhouette)"
+NMF topik dominan,Random Search,144,24,"k, init, alpha_W, l1_ratio",8,3-fold pada 80% data; data uji 20% disisihkan,"skor gabungan (stabilitas, eta2, keseimbangan, silhouette)"
+GMM diagonal (B2),Grid Search,36,36,"k, covariance_type, reg_covar",2,3-fold pada 80% data; data uji 20% disisihkan,"skor gabungan (stabilitas, eta2, keseimbangan, silhouette)"

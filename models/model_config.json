@@ -1,8 +1,18 @@
 {
   "model": "K-Means",
   "ruang_fitur": "Exp B2: rata-rata log1p per 6 domain semantik + normalisasi L2 per baris",
-  "params": {"n_clusters": 6, "n_init": 20, "init": "k-means++", "random_state": 42},
-  "dilatih_pada": "80% data aktif (data pengembangan)",
-  "data_uji": "20%, indeks di outputs/milestone_6/models/m6_test_index.npy",
-  "sumber": "outputs/milestone_6/models/m6_best_config.json"
+  "params": {
+    "n_clusters": 6,
+    "n_init": 20,
+    "init": "k-means++",
+    "random_state": 42
+  },
+  "dilatih_pada": "80% data aktif (11.009 profil pengembangan)",
+  "data_uji": "20% (2.753 profil), indeks di models/final_model/m6_test_index.npy",
+  "artefak_model_akhir": {
+    "config": "models/final_model/m6_best_config.json",
+    "cluster_centers": "models/final_model/m6_final_centers.npy",
+    "test_index": "models/final_model/m6_test_index.npy"
+  },
+  "sumber_asli": "outputs/milestone_6/models/"
 }

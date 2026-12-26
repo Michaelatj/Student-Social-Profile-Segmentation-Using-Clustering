@@ -1,0 +1,6 @@
+ASPEK,JUSTIFIKASI
+PERFORMA,"Silhouette B2 0.328 (NMF 0.062, GMM 0.308); di ruang 36D NMF lebih tinggi (0.081 vs 0.056) tetapi selisihnya kecil"
+STABILITAS,"ARI antar fold 0.982 (NMF 0.913, GMM 0.929)"
+KOMPLEKSITAS,Satu langkah fitur tanpa parameter dan satu K-Means; segmen mudah dijelaskan lewat 6 domain
+EFISIENSI,Fit di bawah satu detik pada data ini untuk semua kandidat; efisiensi bukan pembeda
+KESESUAIAN TUJUAN,"k=6 memberi 6 dari 6 domain klaster tersendiri, k=3 hanya 3; segmen lebih informatif untuk profiling"
